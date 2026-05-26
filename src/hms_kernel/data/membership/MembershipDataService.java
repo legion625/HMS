@@ -7,10 +7,12 @@ import hms_kernel.membership.GulooStamp;
 import hms_kernel.membership.GulooStampCate;
 import hms_kernel.membership.GulooStampCateConj;
 import hms_kernel.membership.GulooStampEntityConj;
+import hms_kernel.membership.PointStmt;
+import hms_kernel.membership.PointSubj;
 import legion.IntegrationService;
 
 public interface MembershipDataService extends IntegrationService {
-	
+
 	// -------------------------------------------------------------------------------
 	// ------------------------------------Entity-------------------------------------
 	public boolean saveEntity(Entity _ett);
@@ -52,13 +54,36 @@ public interface MembershipDataService extends IntegrationService {
 	public GulooStampCate loadGulooStampCate(String _uid);
 
 	public List<GulooStampCate> loadGulooStampCateList();
-	
+
 	// -------------------------------------------------------------------------------
 	// ------------------------------GulooStampCateConj-------------------------------
 	public boolean saveGulooStampCateConj(GulooStampCateConj _gscc);
+
 	public boolean deleteGulooStampCateConj(String _uid);
+
 	public GulooStampCateConj loadGulooStampCateConj(String _uid);
+
 	public List<GulooStampCateConj> loadGulooStampCateConjList(String _gsUid);
+
 	public List<GulooStampCateConj> loadGulooStampCateConjListByCate(String _cateUid);
+
+	// -------------------------------------------------------------------------------
+	// -----------------------------------PointSubj-----------------------------------
+	public boolean savePointSubj(PointSubj _pointSubj);
+	public boolean deletePointSubj(String _uid);
+	public PointSubj loadPointSubj(String _uid);
+	public List<PointSubj> loadPointSubjList();
+
+	// -------------------------------------------------------------------------------
+	// -----------------------------------PointStmt-----------------------------------
+	public boolean savePointStmt(PointStmt _pointStmt);
+	public boolean deletePointStmt(String _uid);
+	public PointStmt loadPointStmt(String _uid);
+	public List<PointStmt> loadPointStmtList(String _pointSubjUid);
+	public List<PointStmt> loadPointStmtByEntity(String _entityUid);
+	
+	
+	
+	
 
 }

@@ -45,7 +45,6 @@ public class MembershipDao extends PgDao {
 			ett.setAlias(_rs.getString(COL_ETT_ALIAS));
 			ett.setType(EntityType.get(_rs.getInt(COL_ETT_TYPE_IDX)));
 			ett.setBirthDate(_rs.getLong(COL_ETT_BIRTH_DATE));
-
 			return ett;
 		} catch (Throwable e) {
 			LogUtil.log(e);
@@ -232,5 +231,5 @@ public class MembershipDao extends PgDao {
 	List<GulooStampCateConj> loadGulooStampCateConjListByCate(String _cateUid){
 		return loadObjectList(TB_GSCC, COL_GSCC$_cate_uid, _cateUid, this::parseGulooStampCateConj);
 	}
-
+	
 }

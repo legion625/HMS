@@ -8,6 +8,8 @@ import hms_kernel.membership.GulooStamp;
 import hms_kernel.membership.GulooStampCate;
 import hms_kernel.membership.GulooStampCateConj;
 import hms_kernel.membership.GulooStampEntityConj;
+import hms_kernel.membership.PointStmt;
+import hms_kernel.membership.PointSubj;
 
 public class MembershipDataServiceImp implements MembershipDataService {
 
@@ -15,6 +17,7 @@ public class MembershipDataServiceImp implements MembershipDataService {
 
 	// dao
 	private MembershipDao mbrDao;
+	private PointDao pointDao;
 
 	@Override
 	public void register(Map<String, String> _params) {
@@ -25,6 +28,7 @@ public class MembershipDataServiceImp implements MembershipDataService {
 
 		// dao
 		mbrDao = new MembershipDao(source);
+		pointDao = new PointDao(source);
 	}
 
 	@Override
@@ -150,6 +154,55 @@ public class MembershipDataServiceImp implements MembershipDataService {
 	@Override
 	public List<GulooStampCateConj> loadGulooStampCateConjListByCate(String _cateUid) {
 		return mbrDao.loadGulooStampCateConjListByCate(_cateUid);
+	}
+
+	// -------------------------------------------------------------------------------
+	// -----------------------------------PointSubj-----------------------------------
+	@Override
+	public boolean savePointSubj(PointSubj _pointSubj) {
+		return pointDao.savePointSubj(_pointSubj);
+	}
+
+	@Override
+	public boolean deletePointSubj(String _uid) {
+		return pointDao.deletePointSubj(_uid);
+	}
+
+	@Override
+	public PointSubj loadPointSubj(String _uid) {
+		return pointDao.loadPointSubj(_uid);
+	}
+
+	@Override
+	public List<PointSubj> loadPointSubjList() {
+		return pointDao.loadPointSubjList();
+	}
+
+	// -------------------------------------------------------------------------------
+	// -----------------------------------PointStmt-----------------------------------
+	@Override
+	public boolean savePointStmt(PointStmt _pointStmt) {
+		return pointDao.savePointStmt(_pointStmt);
+	}
+
+	@Override
+	public boolean deletePointStmt(String _uid) {
+		return pointDao.deletePointStmt(_uid);
+	}
+
+	@Override
+	public PointStmt loadPointStmt(String _uid) {
+		return pointDao.loadPointStmt(_uid);
+	}
+
+	@Override
+	public List<PointStmt> loadPointStmtList(String _pointSubjUid) {
+		return pointDao.loadPointStmtList(_pointSubjUid);
+	}
+
+	@Override
+	public List<PointStmt> loadPointStmtByEntity(String _entityUid) {
+		return pointDao.loadPointStmtByEntity(_entityUid);
 	}
 
 }

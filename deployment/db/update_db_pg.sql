@@ -96,3 +96,23 @@ CREATE TABLE mbr_guloo_stamp_cate_conj
 
 -- hms_dev
 -- hms_release
+
+-- 2.0.0 -> unstaging
+CREATE TABLE mbr_point_subj
+(
+    uid character varying NOT NULL,
+    desp character varying,
+    point integer,
+    remark character varying,
+    
+    birth_date bigint,
+    object_create_time bigint,
+    object_update_time bigint,
+    PRIMARY KEY (uid)
+);
+
+
+ALTER TABLE mbr_entity 
+    ADD COLUMN point_active boolean default false,
+    ADD COLUMN point_bal integer;
+

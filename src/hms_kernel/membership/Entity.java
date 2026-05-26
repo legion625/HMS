@@ -17,6 +17,9 @@ public class Entity extends HmsObjectModel {
 	private String alias; // 簡稱、暱稱
 	private EntityType type;
 	private long birthDate;
+	
+	private boolean pointActive; // 啟用好寶寶點數
+	private int pointBal; // 好寶寶點數餘額
 
 	// -------------------------------------------------------------------------------
 	// ----------------------------------constructor----------------------------------
