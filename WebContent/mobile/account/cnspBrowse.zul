@@ -1,0 +1,65 @@
+<?page contentType="text/html;charset=UTF-8"?>
+<?xel-method prefix="hms" name="ver" class="hms.web.zk.ResourceVersion" signature="java.lang.String of(java.lang.String)"?>
+<!-- 手機版消費查詢 -->
+<zk>
+	<style src="/css/mobileCnspBrowse.css?v=${hms:ver('/css/mobileCnspBrowse.css')}" />
+
+	<div id="divCnspBrowse" sclass="mcb" apply="hms.web.control.zk.mobile.account.CnspBrowseComposer">
+
+		<!-- 期間、消費說明、篩選條件改了都不會查詢，按下方「查詢」才查 -->
+
+		<!-- 期間 -->
+		<div sclass="mcb-chips">
+			<button id="btnToday" label="今天" sclass="mcb-chip" />
+			<button id="btnLast3Days" label="近3天" sclass="mcb-chip" />
+			<button id="btnLastWeek" label="近1週" sclass="mcb-chip" />
+			<button id="btnLastMonth" label="近1個月" sclass="mcb-chip" />
+			<button id="btnAllPeriod" label="不限" sclass="mcb-chip" />
+		</div>
+
+		<!-- 搜尋說明 + 篩選 -->
+		<div sclass="mcb-search">
+			<textbox id="txbDesp" placeholder="搜尋消費說明" sclass="mcb-search-input" />
+			<button id="btnFilter" iconSclass="fas fa-sliders-h" sclass="mcb-filter-btn" />
+		</div>
+
+		<!-- 篩選條件 -->
+		<div id="divFilter" sclass="mcb-filter" visible="false">
+			<hlayout sclass="mcb-filter-row" valign="middle">
+				<label value="類型目錄" sclass="mcb-filter-label" />
+				<combobox id="cbbTypeCate" placeholder="全部" readonly="true" hflex="1" />
+			</hlayout>
+			<hlayout sclass="mcb-filter-row" valign="middle">
+				<label value="付款方式" sclass="mcb-filter-label" />
+				<combobox id="cbbPmType" placeholder="全部" readonly="true" hflex="1" />
+			</hlayout>
+			<hlayout sclass="mcb-filter-row" valign="middle">
+				<label value="流向" sclass="mcb-filter-label" />
+				<combobox id="cbbDirection" placeholder="全部" readonly="true" hflex="1" />
+			</hlayout>
+			<button id="btnClearFilter" label="清除條件" sclass="mcb-link" />
+		</div>
+
+		<!-- 唯一會查詢的地方 -->
+		<button id="btnSearch" label="查詢" iconSclass="fas fa-search" sclass="mcb-search-btn" />
+
+		<!-- 摘要 -->
+		<div sclass="mcb-summary">
+			<div sclass="mcb-sum-item">
+				<label value="支出" sclass="mcb-sum-t" />
+				<label id="lbSumOut" sclass="mcb-sum-v" />
+			</div>
+			<div sclass="mcb-sum-item">
+				<label value="收入" sclass="mcb-sum-t" />
+				<label id="lbSumIn" sclass="mcb-sum-v mcb-in" />
+			</div>
+			<div sclass="mcb-sum-item">
+				<label value="筆數" sclass="mcb-sum-t" />
+				<label id="lbCount" sclass="mcb-sum-v" />
+			</div>
+		</div>
+
+		<!-- 依日期分組的卡片(左滑可複製、刪除) -->
+		<vlayout id="vlyList" spacing="0" sclass="mcb-list" />
+	</div>
+</zk>
