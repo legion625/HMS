@@ -8,7 +8,7 @@ import org.zkoss.zk.ui.select.annotation.Wire;
 import org.zkoss.zul.Include;
 
 import hms.web.control.zk.account.GridAddCnspComposer;
-import hms.web.control.zk.mobile.account.CnspSearchFnComposer;
+import hms.web.control.zk.mobile.account.CnspBrowseComposer;
 import hms.web.control.zk.mobile.membership.EntityHomeComposer;
 import hms.web.control.zk.mobile.membership.GulooStampHomeComposer;
 
@@ -23,9 +23,9 @@ public class MobileHomeComposer extends SelectorComposer<Component> {
 		c.init(null);
 	}
 	
-	@Listen(Events.ON_CLICK + "=#btnGotoCnspSearchFnPage")
-	public void btnGotoCnspSearchFnPage_clicked() {
-		CnspSearchFnComposer c = CnspSearchFnComposer.of(icdMainContent);
+	@Listen(Events.ON_CLICK + "=#btnGotoCnspBrowsePage")
+	public void btnGotoCnspBrowsePage_clicked() {
+		CnspBrowseComposer c = CnspBrowseComposer.of(icdMainContent);
 		// 複製：切到新增畫面，並帶入該筆消費的內容(消費日期為當天)
 		c.setCopyHandler(cnsp -> {
 			GridAddCnspComposer addComposer = GridAddCnspComposer.of(icdMainContent);
@@ -34,7 +34,7 @@ public class MobileHomeComposer extends SelectorComposer<Component> {
 		});
 		c.defaultSearch();
 	}
-	
+
 	
 	@Listen(Events.ON_CLICK+"=#btnGogoGulooStampPage")
 	public void btnGogoGulooStampPage_clicked() {
