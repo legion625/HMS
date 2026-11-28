@@ -1,0 +1,342 @@
+@charset "UTF-8";
+
+/* 手機版消費查詢 */
+.mcb {
+	color: #1f1f1d;
+	font-size: 14px;
+}
+
+/* ---------- 期間 chips：超出寬度時可橫向捲動 ---------- */
+.mcb-chips {
+	display: flex;
+	gap: 6px;
+	overflow-x: auto;
+	padding: 2px 0 10px;
+	scrollbar-width: none;
+}
+
+.mcb-chips::-webkit-scrollbar {
+	display: none;
+}
+
+.z-button.mcb-chip,
+.z-button.mcb-chip:hover,
+.z-button.mcb-chip:focus,
+.z-button.mcb-chip:active {
+	flex: 0 0 auto;
+	min-height: 0;
+	padding: 6px 14px;
+	border-radius: 16px;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	background: #ffffff;
+	color: #52514e;
+	font-size: 14px;
+	line-height: 18px;
+	text-shadow: none;
+	box-shadow: none;
+}
+
+.z-button.mcb-chip.mcb-on,
+.z-button.mcb-chip.mcb-on:hover,
+.z-button.mcb-chip.mcb-on:focus,
+.z-button.mcb-chip.mcb-on:active {
+	background: #4A90E2;
+	border-color: #4A90E2;
+	color: #ffffff;
+}
+
+/* ---------- 搜尋列 ---------- */
+.mcb-search {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.z-textbox.mcb-search-input {
+	flex: 1;
+	min-width: 0;
+	height: 40px;
+	box-sizing: border-box;
+	padding: 0 16px;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 20px;
+	background: #ffffff;
+	font-size: 15px;
+}
+
+.z-textbox.mcb-search-input:focus {
+	border-color: #4A90E2;
+}
+
+.z-button.mcb-filter-btn,
+.z-button.mcb-filter-btn:hover,
+.z-button.mcb-filter-btn:focus,
+.z-button.mcb-filter-btn:active {
+	flex: 0 0 auto;
+	min-width: 40px;
+	height: 40px;
+	min-height: 0;
+	padding: 0 12px;
+	border-radius: 20px;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	background: #ffffff;
+	color: #52514e;
+	font-size: 15px;
+	text-shadow: none;
+	box-shadow: none;
+}
+
+/* 有套用篩選條件時亮起，並顯示條件數 */
+.z-button.mcb-filter-btn.mcb-on,
+.z-button.mcb-filter-btn.mcb-on:hover,
+.z-button.mcb-filter-btn.mcb-on:focus,
+.z-button.mcb-filter-btn.mcb-on:active {
+	background: #e6f1fb;
+	border-color: #85b7eb;
+	color: #0c447c;
+	font-weight: 600;
+}
+
+/* ---------- 篩選條件 ---------- */
+.mcb-filter {
+	margin-top: 8px;
+	padding: 10px 12px 4px;
+	border-radius: 12px;
+	background: #ffffff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.mcb-filter-row {
+	padding: 4px 0;
+}
+
+.mcb-filter-label {
+	display: inline-block;
+	width: 64px;
+	color: #8a8984;
+	font-size: 13px;
+}
+
+.z-button.mcb-link,
+.z-button.mcb-link:hover,
+.z-button.mcb-link:focus,
+.z-button.mcb-link:active {
+	display: block;
+	margin: 2px 0 0 auto;
+	min-height: 0;
+	padding: 6px 0;
+	border: none;
+	background: transparent;
+	color: #4A90E2;
+	font-size: 13px;
+	text-shadow: none;
+	box-shadow: none;
+}
+
+/* ---------- 查詢鈕 ---------- */
+.z-button.mcb-search-btn,
+.z-button.mcb-search-btn:hover,
+.z-button.mcb-search-btn:focus {
+	display: block;
+	width: 100%;
+	height: 42px;
+	min-height: 0;
+	margin-top: 10px;
+	border: none;
+	border-radius: 21px;
+	background: #4A90E2;
+	color: #ffffff;
+	font-size: 16px;
+	font-weight: 600;
+	text-shadow: none;
+	box-shadow: none;
+}
+
+.z-button.mcb-search-btn:active {
+	background: #3a78c2;
+	color: #ffffff;
+}
+
+/* ---------- 摘要 ---------- */
+.mcb-summary {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin-top: 10px;
+	padding: 10px 0;
+	border-radius: 12px;
+	background: #ffffff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.mcb-sum-item {
+	text-align: center;
+	min-width: 0;
+}
+
+.mcb-sum-item + .mcb-sum-item {
+	border-left: 1px solid #f0efec;
+}
+
+.mcb-sum-item .z-label {
+	display: block;
+}
+
+.mcb-sum-t {
+	color: #8a8984;
+	font-size: 12px;
+}
+
+.mcb-sum-v {
+	margin-top: 2px;
+	font-size: 17px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* ---------- 日期分組 ---------- */
+.mcb-day {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	padding: 16px 4px 6px;
+}
+
+.mcb-day-date {
+	color: #52514e;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.mcb-day-tag {
+	margin-left: 6px;
+	padding: 1px 6px;
+	border-radius: 8px;
+	background: #e6f1fb;
+	color: #0c447c;
+	font-size: 11px;
+}
+
+.mcb-day-sum {
+	color: #8a8984;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.mcb-group {
+	border-radius: 12px;
+	overflow: hidden;
+	background: #ffffff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* 卡片之間的分隔線 */
+.mcb-group > * + * .mcb-card {
+	border-top: 1px solid #f0efec;
+}
+
+/* 卡片自己處理留白，不用 swipe 元件預設的 padding */
+.mcb-group .swipe-content {
+	padding: 0;
+}
+
+/* ---------- 卡片 ---------- */
+.mcb-card {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 14px;
+}
+
+.mcb-icon {
+	flex: 0 0 38px;
+	height: 38px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 16px;
+	background: #f0efec;
+	color: #8a8984;
+}
+
+.mcb-cat-food { background: #fdeee4; color: #d9772b; }
+.mcb-cat-traffic { background: #e6f1fb; color: #2f74c0; }
+.mcb-cat-clothes { background: #f3e9fb; color: #8a4fc2; }
+.mcb-cat-life { background: #e7f5ec; color: #2e8b57; }
+.mcb-cat-additional { background: #fdf3d8; color: #b8860b; }
+.mcb-cat-duty { background: #fde8ec; color: #c8456a; }
+
+.mcb-main {
+	flex: 1;
+	min-width: 0;
+}
+
+.mcb-main .z-label {
+	display: block;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.mcb-desp {
+	font-size: 16px;
+	font-weight: 600;
+	color: #1f1f1d;
+}
+
+.mcb-meta {
+	margin-top: 2px;
+	font-size: 12px;
+	color: #8a8984;
+}
+
+.mcb-amt {
+	flex: 0 0 auto;
+	text-align: right;
+}
+
+.mcb-amt .z-label {
+	display: block;
+}
+
+.mcb-amount {
+	font-size: 16px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: #1f1f1d;
+}
+
+.mcb-in {
+	color: #2e8b57;
+}
+
+.mcb-dir {
+	margin-top: 2px;
+	font-size: 11px;
+	color: #8a8984;
+}
+
+/* ---------- 空狀態、提示 ---------- */
+.mcb-empty {
+	padding: 48px 0;
+	text-align: center;
+	color: #8a8984;
+}
+
+.mcb-empty .fas {
+	display: block;
+	margin-bottom: 10px;
+	font-size: 36px;
+	color: #cfcdc8;
+}
+
+.mcb-hint {
+	display: block;
+	padding: 14px 0 4px;
+	text-align: center;
+	color: #b0aea8;
+	font-size: 12px;
+}

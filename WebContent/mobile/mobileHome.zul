@@ -19,7 +19,7 @@
 				<span sclass="fas fa-pencil-alt icon" />
 				<span>記帳</span>
 			</div>
-			<div id="btnGotoCnspSearchFnPage" sclass="dock-button">
+			<div id="btnGotoCnspBrowsePage" sclass="dock-button">
 				<span class="fas fa-search icon" />
 				<span>查詢</span>
 			</div>
