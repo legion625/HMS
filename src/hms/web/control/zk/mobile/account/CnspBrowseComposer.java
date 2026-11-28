@@ -221,7 +221,8 @@ public class CnspBrowseComposer extends SelectorComposer<Component> {
 				sumIn += cnsp.getAmount();
 		}
 		lbSumOut.setValue("$" + NumberFormatUtil.getIntegerString(sumOut));
-		lbSumIn.setValue("$" + NumberFormatUtil.getIntegerString(sumIn));
+		// 收入以負數表示，與卡片一致
+		lbSumIn.setValue((sumIn > 0 ? "-" : "") + "$" + NumberFormatUtil.getIntegerString(sumIn));
 		lbCount.setValue(String.valueOf(_cnspList.size()));
 
 		if (_cnspList.isEmpty()) {
@@ -297,11 +298,11 @@ public class CnspBrowseComposer extends SelectorComposer<Component> {
 				"mcb-meta"));
 		card.appendChild(main);
 
-		// 金額：支出為 -，入帳為 +；非支出時另外標示流向
+		// 金額(記帳觀點)：支出為正數，入帳為負數；非支出時另外標示流向
 		DirectionEnum direction = _cnsp.getDirection();
 		Div amt = new Div();
 		amt.setSclass("mcb-amt");
-		String sign = DirectionEnum.OUT == direction ? "-" : isIn(direction) ? "+" : "";
+		String sign = isIn(direction) ? "-" : "";
 		amt.appendChild(label(sign + "$" + NumberFormatUtil.getIntegerString(_cnsp.getAmount()),
 				isIn(direction) ? "mcb-amount mcb-in" : "mcb-amount"));
 		if (DirectionEnum.OUT != direction)
